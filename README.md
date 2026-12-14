@@ -84,9 +84,11 @@ If you're building backend systems and want an engineer who cares about the deta
 | **Based in** | São José do Rio Preto, Brazil |
 
 <p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-left.svg" /><img src="assets/line-left-light.svg" width="16%" height="44" alt="" /></picture>
   <a href="https://www.linkedin.com/in/erick-murakami"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin.svg" /><img src="assets/btn-linkedin-light.svg" width="168" height="44" alt="LinkedIn" /></picture></a>
   <a href="https://erickmurakami.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio.svg" /><img src="assets/btn-portfolio-light.svg" width="168" height="44" alt="Portfolio" /></picture></a>
   <a href="https://github.com/ErickMurakami?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repositories.svg" /><img src="assets/btn-repositories-light.svg" width="168" height="44" alt="Repositories" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-right.svg" /><img src="assets/line-right-light.svg" width="16%" height="44" alt="" /></picture>
 </p>
 
 <p align="center"><sub>Thanks for stopping by.</sub></p>
