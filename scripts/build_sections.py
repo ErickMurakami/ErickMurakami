@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import svg_fx  # noqa: E402
 from glyph_postgres import D as PG_D, TRANSFORM as PG_T  # noqa: E402
+from glyph_langchain4j import D as L4_D, TRANSFORM as L4_T  # noqa: E402
 from stack_glyphs import GLYPHS  # noqa: E402
 
 THEMES = {
@@ -24,7 +25,7 @@ FONT = 'font-family=\'"Segoe UI", Ubuntu, sans-serif\''
 TECH = {
     'Java 17 / 21 / 25': ('java', '#e76f00', '#5382a1'), 'Python': ('python', '#3776ab', '#ffd43b'),
     'Spring': ('spring', '#6db33f', '#a8d38a'), 'Spring Boot': ('spring', '#6db33f', '#a8d38a'),
-    'Quarkus': ('quarkus', '#4695eb', '#ff004a'), 'LangChain4j': ('langchain', '#3d9ec9', '#7fc8ff'),
+    'Quarkus': ('quarkus', '#4695eb', '#ff004a'), 'LangChain4j': ('langchain4j', '#8bc34a', '#f39a2b'),
     'FastAPI': ('fastapi', '#009688', '#5fd0c4'), 'PostgreSQL': ('postgres', '#336791', '#7aa6cf'),
     'MySQL': ('mysql', '#00758f', '#f29111'), 'SQL Server': ('sqlserver', '#cc2927', '#8b929c'),
     'MongoDB': ('mongodb', '#47a248', '#a3d9a5'), 'Redis': ('redis', '#ff4438', '#ffb3ad'),
@@ -81,6 +82,8 @@ def glyph(key):
     if key == 'postgres':
         tx, ty, sc = map(float, re.findall(r'-?[\d.]+', PG_T))
         return 24, PG_D, f'translate({tx - 4:.3f} {ty - 4:.3f}) scale({sc})', 'evenodd'
+    if key == 'langchain4j':
+        return 24, L4_D, L4_T, 'nonzero'
     if key == 'testcontainers':
         return 24, TESTCONTAINERS_D, '', 'evenodd'
     g = GLYPHS[key]
@@ -121,6 +124,35 @@ def frame(w, h, c, body, label, icons):
             f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="4.5" fill="none" stroke="{c["border"]}"/>{body}</svg>\n')
 
 
+def tile(w, h, c, body, label, icons, pos):
+    """One quarter of the project grid. Tiles abut with no gap: outer edges (rounded at the outer corner only)
+    plus inset inner dividers, like the Stack panel, so the four read as one framed block."""
+    r, i = 4.5, 20
+    o = f'{c["border"]}'
+    top, left = pos in ('tl', 'tr'), pos in ('tl', 'bl')
+    d = ''
+    # outer edges
+    if top:
+        d += (f'M{r + .5} .5H{w}' if left else f'M0 .5H{w - r - .5}')
+    else:
+        d += (f'M{r + .5} {h - .5}H{w}' if left else f'M0 {h - .5}H{w}')
+    if left:
+        d += (f'M.5 {r + .5}V{h}' if top else f'M.5 0V{h - r - .5}')
+        d += (f'M.5 {r + .5}Q.5 .5 {r + .5} .5' if top else f'M.5 {h - r - .5}Q.5 {h - .5} {r + .5} {h - .5}')
+    else:
+        d += (f'M{w - .5} {r + .5}V{h}' if top else f'M{w - .5} 0V{h}')
+        d += (f'M{w - r - .5} .5Q{w - .5} .5 {w - .5} {r + .5}' if top else f'M{w - .5} {h - r - .5}Q{w - .5} {h - .5} {w - r - .5} {h - .5}')
+    # inner dividers (inset from the outer frame)
+    if pos == 'tl':
+        d += f'M{w - .5} {i}V{h}M{i} {h - .5}H{w}'
+    elif pos == 'tr':
+        d += f'M0 {h - .5}H{w - i}'
+    elif pos == 'bl':
+        d += f'M{w - .5} 0V{h - i}'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">'
+            f'<title>{escape(label)}</title>{icons.defs()}<path d="{d}" fill="none" stroke="{o}"/>{body}</svg>\n')
+
+
 def stack(c):
     """Four quadrants (languages, frameworks, data, tooling)."""
     qw, qh = 390, 150
@@ -140,12 +172,12 @@ def stack(c):
 
 
 def project_cards(c):
-    w = 375
-    laid = [(n, cat, textwrap.wrap(q, 47), textwrap.wrap(d, 52), tags) for n, cat, q, d, tags in PROJECTS]
+    w = 390
+    laid = [(n, cat, textwrap.wrap(q, 49), textwrap.wrap(d, 55), tags) for n, cat, q, d, tags in PROJECTS]
     div = max(90 + 19 * len(q) + 8 + 18 * len(d) + 12 for _, _, q, d, _ in laid)
     h = div + 48
     cards = []
-    for name, cat, q, d, tags in laid:
+    for pos, (name, cat, q, d, tags) in zip(('tl', 'tr', 'bl', 'br'), laid):
         ic = Icons(c)
         body = f'<text x="24" y="34" fill="{c["muted"]}" {FONT} font-size="11.5" font-weight="600" letter-spacing="1.6" class="lb">{cat}</text>'
         body += f'<text x="24" y="62" fill="{c["primary"]}" {FONT} font-size="18" font-weight="700" class="lv">{escape(name)}</text>'
@@ -164,7 +196,7 @@ def project_cards(c):
             body += f'<text x="{x + 22}" y="{div + 28}" fill="{c["secondary"]}" {FONT} font-size="12" class="lb">{escape(tag)}</text>'
             x += 22 + text_width(tag, 12) + 9
         label = f'{name}: {" ".join(q)} {" ".join(d)} ({", ".join(tags)})'
-        cards.append((name, frame(w, h, c, body, label, ic)))
+        cards.append((name, tile(w, h, c, body, label, ic, pos)))
     return cards
 
 
