@@ -83,7 +83,7 @@ def glyph(key):
         tx, ty, sc = map(float, re.findall(r'-?[\d.]+', PG_T))
         return 24, PG_D, f'translate({tx - 4:.3f} {ty - 4:.3f}) scale({sc})', 'evenodd'
     if key == 'langchain4j':
-        return 24, L4_D, L4_T, 'nonzero'
+        return 24, L4_D, L4_T, 'evenodd'
     if key == 'testcontainers':
         return 24, TESTCONTAINERS_D, '', 'evenodd'
     g = GLYPHS[key]
