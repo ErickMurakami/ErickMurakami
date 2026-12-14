@@ -25,7 +25,7 @@ FONT = 'font-family=\'"Segoe UI", Ubuntu, sans-serif\''
 TECH = {
     'Java 17 / 21 / 25': ('java', '#e76f00', '#5382a1'), 'Python': ('python', '#3776ab', '#ffd43b'),
     'Spring': ('spring', '#6db33f', '#a8d38a'), 'Spring Boot': ('spring', '#6db33f', '#a8d38a'),
-    'Quarkus': ('quarkus', '#4695eb', '#ff004a'), 'LangChain4j': ('langchain4j', '#8bc34a', '#f2c230'),
+    'Quarkus': ('quarkus', '#4695eb', '#ff004a'), 'LangChain4j': ('langchain4j', '#8bc34a', '#f39a2b'),
     'FastAPI': ('fastapi', '#009688', '#5fd0c4'), 'PostgreSQL': ('postgres', '#336791', '#7aa6cf'),
     'MySQL': ('mysql', '#00758f', '#f29111'), 'SQL Server': ('sqlserver', '#cc2927', '#8b929c'),
     'MongoDB': ('mongodb', '#47a248', '#a3d9a5'), 'Redis': ('redis', '#ff4438', '#ffb3ad'),
@@ -99,6 +99,9 @@ class Icons:
     def icon(self, name, x, y, px):
         key, c1, c2 = TECH[name]
         size, d, tr, rule = glyph(key)
+        if key == 'langchain4j':  # intricate mark: 20% larger, same centre, so it stays readable
+            big = round(px * 1.2)
+            x, y, px = x - (big - px) / 2, y - (big - px) / 2, big
         t = f' transform="{tr}"' if tr else ''
         self.colors |= {c1, c2}
         n, self.n = self.n, self.n + 1
