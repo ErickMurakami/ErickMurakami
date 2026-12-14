@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" role="img" aria-label="Repositories">
+  <title>Repositories</title>
+  <rect x="0.5" y="0.5" width="167" height="43" rx="4.5" fill="none" stroke="#cbd0d6"/>
+  <g transform="translate(22 12) scale(0.8333)" fill="#59636f"><path d="M5 3h12a2 2 0 012 2v12.5H7a1.5 1.5 0 000 3h12V22H7a3.5 3.5 0 01-3.5-3.5V5A2 2 0 015 3zm2 2v10.1c.3-.1.7-.1 1-.1h9V5z"/></g>
+  <text x="52" y="27.5" fill="#292e35" font-family='"Segoe UI", Ubuntu, sans-serif' font-size="14" font-weight="600">Repositories</text>
+</svg>

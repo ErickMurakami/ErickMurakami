@@ -2,111 +2,68 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="assets/header-light.png" />
-    <img src="assets/header-light.png" width="100%" alt="Erick Murakami — Mid-Level Backend Engineer | Java • Spring Boot • Quarkus | Distributed Systems • AI Systems" />
+    <img src="assets/header-light.png" width="100%" alt="Erick Murakami — Mid-Level Backend Engineer | Java, Spring Boot, Quarkus | Distributed Systems, AI Systems" />
   </picture>
 </h1>
 
-<h2 align="left">About Me</h2>
+**I build the part of the system users never see, and that has to keep working when they all show up at once.**
 
-<p align="left">
-I'm a Backend Engineer specialising in <strong>Java</strong>. I build backend systems and REST APIs with a focus on clear architecture, performance, and maintainability.
-<br><br>
-In my professional work, I develop enterprise applications with <strong>Spring Boot</strong>, relational databases, API integrations, and multi-tenant systems. My main ecosystem is the JVM, particularly <strong>Spring Boot</strong> and <strong>Quarkus</strong>; I also use <strong>Python</strong> for AI, automation, and data-oriented applications.
-<br><br>
-I'm particularly interested in <strong>distributed systems</strong>, <strong>system design</strong>, and <strong>API design</strong>—especially the trade-offs that help software stay simple and reliable as it evolves.
-</p>
+My day job is Java and Spring Boot in enterprise applications: REST APIs, third-party integrations, relational databases and multi-tenant architectures. After hours I use Quarkus to go deeper on the problems that interest me most, such as tenant isolation, concurrency and observability, and I'm contributing to the Quarkus ecosystem.
+
+Next step: a Software Engineer role focused on backend, and I'm open to international opportunities.
 
 ---
 
-<h2 align="left">Tech Stack</h2>
+## Focus
 
-| Area | Technologies & practices |
+- **Architecture and API design:** where responsibilities belong, and how a system stays simple as it grows.
+- **Data and persistence:** relational modelling, multitenancy, migrations, consistency under concurrency.
+- **Distributed systems and observability:** messaging, caching, rate limiting, tracing.
+- **Engineering practice:** tests against real dependencies, containers, cloud-ready delivery.
+
+## Stack
+
+| | |
 | --- | --- |
-| **Backend** | Java 17 / 21 / 25, Spring Boot, Quarkus, REST APIs |
-| **Databases** | PostgreSQL, MySQL, SQL Server, MongoDB |
-| **Architecture** | Clean Architecture, Domain-Driven Design, multi-tenancy |
-| **AI & Data** | Python, FastAPI, Spring AI, LangChain4j, LLM integrations |
-| **Infrastructure & Tools** | Docker, Podman, Git, GitHub, Jira |
+| **Languages** | Java 17 / 21 / 25 · Python |
+| **Frameworks** | Spring Boot · Quarkus · Spring AI · LangChain4j · FastAPI |
+| **Data** | PostgreSQL · MySQL · SQL Server · MongoDB · Redis |
+| **Tooling** | Docker · Podman · Testcontainers · Git |
 
 ---
 
-<h2 align="left">Technologies</h2>
+## Selected projects
 
-<p align="left">
-  <img src="assets/technologies.svg" width="360" alt="Java, Spring, Quarkus, Python, FastAPI, PostgreSQL, MySQL, MongoDB, Docker, Git and GitHub" />
-</p>
+**[quarkus-schema-per-tenant](https://github.com/ErickMurakami/quarkus-schema-per-tenant)**
+*What stops one customer from reading another's data?* Schema-per-tenant multitenancy with Quarkus, Hibernate, PostgreSQL, Flyway and JWT. The tenant comes from the token, and the write-up weighs it against shared-schema tenancy, including the isolation risks each carries. Backed by tenant isolation tests.
 
----
+**[quarkus-rate-limiter](https://github.com/ErickMurakami/quarkus-rate-limiter)**
+*What happens when two requests read the counter at the same time?* Fixed and sliding window rate limiting on Redis, with atomic Lua scripts to close that race and a clear look at precision versus storage cost. Integration tests run against a real Redis, with an OpenTelemetry span per check.
 
-<h2 align="left">Featured Projects</h2>
+**[Econolyze](https://github.com/ErickMurakami/Econolyze)**
+*Where do the service boundaries go in a finance system?* Four Quarkus services (gateway, auth, financial, AI) with reactive and blocking persistence kept deliberately separate, and an assistant that queries financial data through tools.
 
-<h3><a href="https://github.com/ErickMurakami/Econolyze">Econolyze</a></h3>
+**[Logistic](https://github.com/ErickMurakami/Logistic)**
+*How do you keep an order consistent when many things update it at once?* Spring Boot, PostgreSQL, Redis and RabbitMQ, with state validation, optimistic locking and asynchronous events, tested with Testcontainers.
 
-<p>
-Personal finance platform covering accounts, transactions, payments, recurring expenses, and financial goals, with Quarkus services for authentication, finance, an API gateway, and an AI assistant.
-</p>
-
-<p>
-<strong>Engineering focus:</strong> Financial domain modelling, service boundaries, and AI integration within a backend application.
-</p>
-
-<p>
-<sub>Java · Quarkus · PostgreSQL · REST APIs · Clean Architecture · LangChain4j</sub>
-</p>
-
-<h3><a href="https://github.com/ErickMurakami/quarkus-rate-limiter">Quarkus Rate Limiter</a></h3>
-
-<p>
-API rate limiter implementing fixed and sliding windows with Redis and atomic Lua scripts. Integration tests cover request limits and independent client counters.
-</p>
-
-<p>
-<strong>Engineering focus:</strong> Atomic operations under concurrent requests and the trade-off between window precision and storage cost, with OpenTelemetry spans for each check.
-</p>
-
-<p>
-<sub>Java · Quarkus · Redis · Lua · OpenTelemetry · Integration Testing</sub>
-</p>
-
-<!-- <h3>CreditLens</h3>
-
-<p>
-AI-assisted credit analysis project exploring document processing, vector search, and LLM-generated financial assessments.
-<br>
-<strong>Java • Spring Boot • Spring AI • PostgreSQL • pgvector</strong>
-</p>
-
-<h3>F1 Data Analysis</h3>
-
-<p>
-Formula 1 data analysis project built to explore telemetry, race data, and performance insights.
-<br>
-<strong>Python • FastF1 • Data Analysis</strong>
-</p> -->
 
 ---
 
-<h2 align="left">Education</h2>
+## Open source
 
-<p align="left">
-  <strong>Higher Education Diploma in Business Informatics</strong> — Fatec Rio Preto<br>
-  <br><br>
-  <strong>Technical Degree in Information Technology</strong> — Etec Philadelpho Gouvêa Netto
-</p>
+- **[quarkusio/quarkus](https://github.com/quarkusio/quarkus/pull/59326)**: documentation pull request clarifying the execution order of `QuarkusTest` callbacks and adding the missing `QuarkusTestAfterAllCallback` (fixes [#52572](https://github.com/quarkusio/quarkus/issues/52572)). Open, under review.
+- **[quarkusclub/book-club](https://github.com/quarkusclub/book-club/pulls?q=is%3Apr+author%3AErickMurakami)**: tested code examples and slides for *Effective Java* items 11 and 12 (`hashCode` and `toString`), merged into the Quarkus Club study group.
 
 ---
 
-<h2 align="left">About My Repositories</h2>
+## Education
 
-<p align="left">
-My repositories combine backend applications with focused studies in API design, databases, distributed systems, and AI integrations.
-<br><br>
-I use personal projects to explore architectural decisions and their trade-offs: how data is modelled, where responsibilities belong, and how systems behave beyond the happy path.
-</p>
+**Higher Education Diploma in Business Informatics**, Fatec Rio Preto
+**Technical Degree in Information Technology**, Etec Philadelpho Gouvêa Netto
 
 ---
 
-<h2 align="left">GitHub Activity</h2>
+## Activity
 
 <!-- Cards are refreshed daily by .github/workflows/profile-assets.yml. -->
 <p align="center">
@@ -114,10 +71,14 @@ I use personal projects to explore architectural decisions and their trade-offs:
   <a href="https://github.com/ErickMurakami?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-languages.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-languages-light.svg" /><img width="48%" src="assets/top-languages-light.svg" alt="Most used languages across accessible repositories" /></picture></a>
 </p>
 
+---
+
+## Let's talk
+
+If you're building backend systems and want an engineer who cares about the details, get in touch.
+
 <p align="center">
-  <a href="https://github.com/ErickMurakami?tab=overview">Contribution activity</a> ·
-  <a href="https://github.com/ErickMurakami?tab=repositories">Public repositories</a> ·
-  <a href="#featured-projects">Featured projects</a> ·
-  <a href="https://www.linkedin.com/in/erick-murakami"><img src="assets/linkedin.svg" width="16" height="16" alt="" /> LinkedIn</a> ·
-  <a href="https://erickmurakami.github.io/">Portfolio</a>
+  <a href="https://www.linkedin.com/in/erick-murakami"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin.svg" /><img src="assets/btn-linkedin-light.svg" width="168" height="44" alt="LinkedIn" /></picture></a>
+  <a href="https://erickmurakami.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio.svg" /><img src="assets/btn-portfolio-light.svg" width="168" height="44" alt="Portfolio" /></picture></a>
+  <a href="https://github.com/ErickMurakami?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repositories.svg" /><img src="assets/btn-repositories-light.svg" width="168" height="44" alt="Repositories" /></picture></a>
 </p>
