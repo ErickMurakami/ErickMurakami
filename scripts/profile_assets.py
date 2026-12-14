@@ -1,9 +1,13 @@
 """Refresh the original streak SVG and validate cards before publishing."""
 
 import re
+import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import svg_fx  # noqa: E402
 
 
 def validate(path, content):
@@ -90,10 +94,10 @@ if __name__ == '__main__':
     languages = Path('assets/top-languages.svg')
     language_content = normalize_languages(languages.read_text())
     outputs = {
-        Path('assets/streak.svg'): theme_card(content),
-        Path('assets/streak-light.svg'): theme_card(content, light=True),
-        languages: theme_card(language_content),
-        Path('assets/top-languages-light.svg'): theme_card(language_content, light=True),
+        Path('assets/streak.svg'): svg_fx.add_text_lava(theme_card(content)),
+        Path('assets/streak-light.svg'): svg_fx.add_text_lava(theme_card(content, light=True), light=True),
+        languages: svg_fx.add_text_lava(theme_card(language_content)),
+        Path('assets/top-languages-light.svg'): svg_fx.add_text_lava(theme_card(language_content, light=True), light=True),
     }
     for path, svg in outputs.items():
         validate(path, svg)

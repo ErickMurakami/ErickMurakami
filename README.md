@@ -6,7 +6,7 @@
   </picture>
 </h1>
 
-**I build the part of the system users never see, and that has to keep working when they all show up at once.**
+<h2 align="left">I build the part of the system users never see, and that has to keep working when they all show up at once.</h2>
 
 My ecosystem is the JVM, with **Spring Boot** and **Quarkus** as my main frameworks. At work that means Java and Spring Boot in enterprise applications: REST APIs, third-party integrations, relational databases and multi-tenant architectures. With **Quarkus** I build the projects below, going deep on tenant isolation, concurrency and observability, and I contribute to the Quarkus codebase and its community.
 
@@ -23,29 +23,26 @@ Next step: a Software Engineer role focused on backend, and I'm open to internat
 
 ## Stack
 
-| | |
-| --- | --- |
-| **Languages** | Java 17 / 21 / 25 · Python |
-| **Frameworks** | Spring Boot · Quarkus · Spring AI · LangChain4j · FastAPI |
-| **Data** | PostgreSQL · MySQL · SQL Server · MongoDB · Redis |
-| **Tooling** | Docker · Podman · Testcontainers · Git |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg" />
+    <img src="assets/stack-light.svg" width="86%" alt="Languages: Java 17 / 21 / 25, Python. Frameworks: Spring, Quarkus, LangChain4j, FastAPI. Data: PostgreSQL, MySQL, SQL Server, MongoDB, Redis. Tooling: Docker, Podman, Testcontainers, Git." />
+  </picture>
+</p>
 
 ---
 
 ## Selected projects
 
-**[quarkus-schema-per-tenant](https://github.com/ErickMurakami/quarkus-schema-per-tenant)**
-*What stops one customer from reading another's data?* Schema-per-tenant multitenancy with Quarkus, Hibernate, PostgreSQL, Flyway and JWT. The tenant comes from the token, and the write-up weighs it against shared-schema tenancy, including the isolation risks each carries. Backed by tenant isolation tests.
+<p align="center">
+  <a href="https://github.com/ErickMurakami/quarkus-schema-per-tenant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-quarkus-schema-per-tenant.svg" /><img src="assets/project-quarkus-schema-per-tenant-light.svg" width="48%" alt="quarkus-schema-per-tenant: what stops one customer from reading another's data? Schema-per-tenant multitenancy with Quarkus, Hibernate, PostgreSQL, Flyway and JWT, compared with shared-schema tenancy and backed by tenant isolation tests." /></picture></a>
+  <a href="https://github.com/ErickMurakami/quarkus-rate-limiter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-quarkus-rate-limiter.svg" /><img src="assets/project-quarkus-rate-limiter-light.svg" width="48%" alt="quarkus-rate-limiter: what happens when two requests read the counter at once? Fixed and sliding window rate limiting on Redis with atomic Lua scripts, tested against a real Redis and traced with OpenTelemetry." /></picture></a>
+</p>
 
-**[quarkus-rate-limiter](https://github.com/ErickMurakami/quarkus-rate-limiter)**
-*What happens when two requests read the counter at the same time?* Fixed and sliding window rate limiting on Redis, with atomic Lua scripts to close that race and a clear look at precision versus storage cost. Integration tests run against a real Redis, with an OpenTelemetry span per check.
-
-**[Econolyze](https://github.com/ErickMurakami/Econolyze)**
-*Where do the service boundaries go in a finance system?* Four Quarkus services (gateway, auth, financial, AI) with reactive and blocking persistence kept deliberately separate, and an assistant that queries financial data through tools.
-
-**[Logistic](https://github.com/ErickMurakami/Logistic)**
-*How do you keep an order consistent when many things update it at once?* Spring Boot, PostgreSQL, Redis and RabbitMQ, with state validation, optimistic locking and asynchronous events, tested with Testcontainers.
-
+<p align="center">
+  <a href="https://github.com/ErickMurakami/Econolyze"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-econolyze.svg" /><img src="assets/project-econolyze-light.svg" width="48%" alt="Econolyze: where do the service boundaries go in a finance system? Four Quarkus services (gateway, auth, financial, AI) with reactive and blocking persistence kept deliberately separate." /></picture></a>
+  <a href="https://github.com/ErickMurakami/Logistic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-logistic.svg" /><img src="assets/project-logistic-light.svg" width="48%" alt="Logistic: how do you keep an order consistent under concurrent updates? Spring Boot, PostgreSQL, Redis and RabbitMQ with state validation, optimistic locking and asynchronous events, tested with Testcontainers." /></picture></a>
+</p>
 
 ---
 
@@ -79,9 +76,9 @@ If you're building backend systems and want an engineer who cares about the deta
 
 | | |
 | --- | --- |
-| **Currently** | Contributing to Quarkus ([documentation PR](https://github.com/quarkusio/quarkus/pull/59326) in review) and building [Portfolio RAG Advisor](https://github.com/ErickMurakami/quarkus-portfolio-rag-advisor), a Quarkus and pgvector project. |
 | **Open to** | Backend and Software Engineer roles, including international opportunities. |
-| **Based in** | São José do Rio Preto, Brazil |
+| **Based in** | São José do Rio Preto, Brazil <img src="assets/flag-brazil.svg" height="13" alt="" /> |
+| **Languages** | English (C2) <img src="assets/flag-united-kingdom.svg" height="13" alt="" /> |
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-left.svg" /><img src="assets/line-left-light.svg" width="16%" height="44" alt="" /></picture>
