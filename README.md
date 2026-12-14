@@ -8,7 +8,7 @@
 
 **I build the part of the system users never see, and that has to keep working when they all show up at once.**
 
-My day job is Java and Spring Boot in enterprise applications: REST APIs, third-party integrations, relational databases and multi-tenant architectures. After hours I use Quarkus to go deeper on the problems that interest me most, such as tenant isolation, concurrency and observability, and I'm contributing to the Quarkus ecosystem.
+My ecosystem is the JVM, with **Spring Boot** and **Quarkus** as my main frameworks. At work that means Java and Spring Boot in enterprise applications: REST APIs, third-party integrations, relational databases and multi-tenant architectures. With **Quarkus** I build the projects below, going deep on tenant isolation, concurrency and observability, and I contribute to the Quarkus codebase and its community.
 
 Next step: a Software Engineer role focused on backend, and I'm open to international opportunities.
 
@@ -77,8 +77,16 @@ Next step: a Software Engineer role focused on backend, and I'm open to internat
 
 If you're building backend systems and want an engineer who cares about the details, get in touch.
 
+| | |
+| --- | --- |
+| **Currently** | Contributing to Quarkus ([documentation PR](https://github.com/quarkusio/quarkus/pull/59326) in review) and building [Portfolio RAG Advisor](https://github.com/ErickMurakami/quarkus-portfolio-rag-advisor), a Quarkus and pgvector project. |
+| **Open to** | Backend and Software Engineer roles, including international opportunities. |
+| **Based in** | São José do Rio Preto, Brazil |
+
 <p align="center">
   <a href="https://www.linkedin.com/in/erick-murakami"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin.svg" /><img src="assets/btn-linkedin-light.svg" width="168" height="44" alt="LinkedIn" /></picture></a>
   <a href="https://erickmurakami.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio.svg" /><img src="assets/btn-portfolio-light.svg" width="168" height="44" alt="Portfolio" /></picture></a>
   <a href="https://github.com/ErickMurakami?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repositories.svg" /><img src="assets/btn-repositories-light.svg" width="168" height="44" alt="Repositories" /></picture></a>
 </p>
+
+<p align="center"><sub>Thanks for stopping by.</sub></p>
