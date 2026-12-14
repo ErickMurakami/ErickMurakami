@@ -1,8 +1,8 @@
 """Build the animated monochrome headers (wave + lava lamp name) from header-{dark,light}.svg."""
 import math, re, sys
 T = {
- "dark":  dict(base="#e5e7eb", blobs=("#7d848f","#ffffff","#9aa1ab"), rest="#59606b", peak="#b8bec6", mid="#7d848f"),
- "light": dict(base="#292e35", blobs=("#6b7480","#9aa1ab","#4a515b"), rest="#aab0b8", peak="#292e35", mid="#6b7480"),
+ "dark":  dict(base="#e5e7eb", blobs=("#6f86bd","#ffffff","#cfc4ae"), rest="#59606b", peak="#8fa3d6", mid="#6f7a94"),
+ "light": dict(base="#292e35", blobs=("#52669f","#8a9ac4","#6b7480"), rest="#aab0b8", peak="#4f66a6", mid="#8591b3"),
 }
 W,H=900,210
 bars=[]
@@ -44,6 +44,7 @@ for theme,c in T.items():
 </g>'''
     out=body.replace('<defs>','<defs>'+defs,1)
     out=out.replace('<g font-family="Inter, Segoe UI, Arial, sans-serif">','<g mask="url(#wm)">'+wave+'</g>\n<g font-family="Inter, Segoe UI, Arial, sans-serif">',1)
+    out=out.replace('type="saturate" values="0"','type="saturate" values="0.4"')
     out=out.replace('@@NAME@@',lava.replace('<g clip-path','<g clip-path',1))
     # lava group sits inside the font group; font-family attribute already inherited there
     open(f"assets/header-animated-{theme}.svg","w").write(out)
