@@ -109,46 +109,46 @@ def frame(w, h, c, body, label, icons):
 
 def stack(c):
     """Four quadrants (languages, frameworks, data, tooling)."""
-    qw, qh = 440, 146
+    qw, qh = 390, 150
     w, h = qw * 2, qh * 2
     ic = Icons(c)
     body = (f'<line x1="{qw}" y1="20" x2="{qw}" y2="{h - 20}" stroke="{c["border"]}"/>'
             f'<line x1="20" y1="{qh}" x2="{w - 20}" y2="{qh}" stroke="{c["border"]}"/>')
     for qi, (label, items) in enumerate(STACK):
         ox, oy = (qi % 2) * qw, (qi // 2) * qh
-        body += f'<text x="{ox + 28}" y="{oy + 36}" fill="{c["muted"]}" {FONT} font-size="10.5" font-weight="600" letter-spacing="1.6" class="lb">{label}</text>'
+        body += f'<text x="{ox + 28}" y="{oy + 36}" fill="{c["muted"]}" {FONT} font-size="11.5" font-weight="600" letter-spacing="1.6" class="lb">{label}</text>'
         for ii, name in enumerate(items):
-            x, y = ox + 28 + (ii % 2) * 200, oy + 52 + (ii // 2) * 30
-            body += ic.icon(name, x, y, 20)
-            body += f'<text x="{x + 29}" y="{y + 15}" fill="{c["primary"]}" {FONT} font-size="14" font-weight="600" class="lv">{escape(name)}</text>'
+            x, y = ox + 28 + (ii % 2) * 180, oy + 54 + (ii // 2) * 31
+            body += ic.icon(name, x, y, 22)
+            body += f'<text x="{x + 31}" y="{y + 16}" fill="{c["primary"]}" {FONT} font-size="15" font-weight="600" class="lv">{escape(name)}</text>'
     label = '; '.join(f'{k.title()}: {", ".join(v)}' for k, v in STACK)
     return frame(w, h, c, body, label, ic)
 
 
 def project_cards(c):
-    w = 495
-    laid = [(n, cat, textwrap.wrap(q, 62), textwrap.wrap(d, 74), tags) for n, cat, q, d, tags in PROJECTS]
-    div = max(88 + 18 * len(q) + 8 + 17 * len(d) + 12 for _, _, q, d, _ in laid)
-    h = div + 46
+    w = 420
+    laid = [(n, cat, textwrap.wrap(q, 50), textwrap.wrap(d, 55), tags) for n, cat, q, d, tags in PROJECTS]
+    div = max(90 + 19 * len(q) + 8 + 18 * len(d) + 12 for _, _, q, d, _ in laid)
+    h = div + 48
     cards = []
     for name, cat, q, d, tags in laid:
         ic = Icons(c)
-        body = f'<text x="24" y="34" fill="{c["muted"]}" {FONT} font-size="10.5" font-weight="600" letter-spacing="1.6" class="lb">{cat}</text>'
-        body += f'<text x="24" y="60" fill="{c["primary"]}" {FONT} font-size="16" font-weight="700" class="lv">{escape(name)}</text>'
-        y = 88
+        body = f'<text x="24" y="34" fill="{c["muted"]}" {FONT} font-size="11.5" font-weight="600" letter-spacing="1.6" class="lb">{cat}</text>'
+        body += f'<text x="24" y="62" fill="{c["primary"]}" {FONT} font-size="18" font-weight="700" class="lv">{escape(name)}</text>'
+        y = 92
         for line in q:
-            body += f'<text x="24" y="{y}" fill="{c["primary"]}" {FONT} font-size="13" font-style="italic">{escape(line)}</text>'
-            y += 18
+            body += f'<text x="24" y="{y}" fill="{c["primary"]}" {FONT} font-size="14" font-style="italic">{escape(line)}</text>'
+            y += 19
         y += 8
         for line in d:
-            body += f'<text x="24" y="{y}" fill="{c["secondary"]}" {FONT} font-size="12.5">{escape(line)}</text>'
-            y += 17
+            body += f'<text x="24" y="{y}" fill="{c["secondary"]}" {FONT} font-size="13.5">{escape(line)}</text>'
+            y += 18
         body += f'<line x1="24" y1="{div}" x2="{w - 24}" y2="{div}" stroke="{c["border"]}"/>'
-        x = 24
+        x = 22
         for tag in tags:
-            body += ic.icon(tag, x, div + 14, 16)
-            body += f'<text x="{x + 22}" y="{div + 27}" fill="{c["secondary"]}" {FONT} font-size="12" class="lb">{escape(tag)}</text>'
-            x += 22 + len(tag) * 6.1 + 18
+            body += ic.icon(tag, x, div + 15, 17)
+            body += f'<text x="{x + 24}" y="{div + 29}" fill="{c["secondary"]}" {FONT} font-size="12.5" class="lb">{escape(tag)}</text>'
+            x += 24 + len(tag) * 6.5 + 14
         label = f'{name}: {" ".join(q)} {" ".join(d)} ({", ".join(tags)})'
         cards.append((name, frame(w, h, c, body, label, ic)))
     return cards

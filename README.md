@@ -26,7 +26,7 @@ Next step: a Software Engineer role focused on backend, and I'm open to internat
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg" />
-    <img src="assets/stack-light.svg" width="86%" alt="Languages: Java 17 / 21 / 25, Python. Frameworks: Spring, Quarkus, LangChain4j, FastAPI. Data: PostgreSQL, MySQL, SQL Server, MongoDB, Redis. Tooling: Docker, Podman, Testcontainers, Git." />
+    <img src="assets/stack-light.svg" width="100%" alt="Languages: Java 17 / 21 / 25, Python. Frameworks: Spring, Quarkus, LangChain4j, FastAPI. Data: PostgreSQL, MySQL, SQL Server, MongoDB, Redis. Tooling: Docker, Podman, Testcontainers, Git." />
   </picture>
 </p>
 
