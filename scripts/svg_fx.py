@@ -1,4 +1,4 @@
-"""Slow lava-lamp colour drift inside the text (and icon glyphs) of the card and button SVGs.
+"""Lava-lamp colour drift (1.6x the original speed) inside the text (and icon glyphs) of the card and button SVGs.
 
 Text keeps its own shape; only its fill becomes a gradient whose stop colours drift out of phase.
 Monochrome with a faded blue, readable in both themes, static under prefers-reduced-motion.
@@ -32,9 +32,9 @@ def _gradient(gid, colors, durations):
 
 def _keyframes(prefix, colors):
     a, b, c = colors
-    return (f'.{prefix}0{{animation:{prefix}-a 9s ease-in-out infinite alternate}}'
-            f'.{prefix}1{{animation:{prefix}-b 12s ease-in-out infinite alternate}}'
-            f'.{prefix}2{{animation:{prefix}-c 15s ease-in-out infinite alternate}}'
+    return (f'.{prefix}0{{animation:{prefix}-a 5.6s ease-in-out infinite alternate}}'
+            f'.{prefix}1{{animation:{prefix}-b 7.5s ease-in-out infinite alternate}}'
+            f'.{prefix}2{{animation:{prefix}-c 9.4s ease-in-out infinite alternate}}'
             f'@keyframes {prefix}-a{{0%{{stop-color:{a}}}100%{{stop-color:{c}}}}}'
             f'@keyframes {prefix}-b{{0%{{stop-color:{b}}}100%{{stop-color:{a}}}}}'
             f'@keyframes {prefix}-c{{0%{{stop-color:{c}}}100%{{stop-color:{b}}}}}')

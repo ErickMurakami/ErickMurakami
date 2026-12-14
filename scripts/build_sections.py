@@ -62,6 +62,20 @@ TESTCONTAINERS_D = ('M12 1.5 21.2 6.75V17.25L12 22.5 2.8 17.25V6.75ZM12 4.1 5.1 
                     'M8.1 12.2 9.5 10.8 11.2 12.5 15 8.7 16.4 10.1 11.2 15.3Z')
 
 
+def text_width(text, size):
+    """Approximate advance width of Arial-like text, so tag rows space evenly."""
+    w = 0.0
+    for ch in text:
+        if ch in "ilIj.,'|!": w += .26
+        elif ch in 'ftr': w += .32
+        elif ch in 'mwMW': w += .84
+        elif ch.isupper(): w += .68
+        elif ch.isdigit(): w += .56
+        elif ch == ' ': w += .28
+        else: w += .55
+    return w * size
+
+
 def glyph(key):
     """(box size, path d, transform, clip rule) of a glyph in its own coordinate box."""
     if key == 'postgres':
@@ -95,7 +109,7 @@ class Icons:
         d = ''.join(
             f'<radialGradient id="sg{x[1:]}"><stop offset="0" stop-color="{x}"/><stop offset=".6" stop-color="{x}" stop-opacity=".55"/>'
             f'<stop offset="1" stop-color="{x}" stop-opacity="0"/></radialGradient>' for x in sorted(self.colors))
-        return ('<defs><style>.i1{animation:ia 7s ease-in-out infinite alternate}.i2{animation:ib 9s ease-in-out infinite alternate}'
+        return ('<defs><style>.i1{animation:ia 4.4s ease-in-out infinite alternate}.i2{animation:ib 5.6s ease-in-out infinite alternate}'
                 '@keyframes ia{0%{cx:10%;cy:15%}50%{cx:60%;cy:85%}100%{cx:90%;cy:25%}}'
                 '@keyframes ib{0%{cx:85%;cy:80%}50%{cx:30%;cy:10%}100%{cx:10%;cy:70%}}'
                 '@media (prefers-reduced-motion:reduce){.i1,.i2{animation:none}}</style>' + d + '</defs>')
@@ -126,8 +140,8 @@ def stack(c):
 
 
 def project_cards(c):
-    w = 420
-    laid = [(n, cat, textwrap.wrap(q, 50), textwrap.wrap(d, 55), tags) for n, cat, q, d, tags in PROJECTS]
+    w = 375
+    laid = [(n, cat, textwrap.wrap(q, 47), textwrap.wrap(d, 52), tags) for n, cat, q, d, tags in PROJECTS]
     div = max(90 + 19 * len(q) + 8 + 18 * len(d) + 12 for _, _, q, d, _ in laid)
     h = div + 48
     cards = []
@@ -146,9 +160,9 @@ def project_cards(c):
         body += f'<line x1="24" y1="{div}" x2="{w - 24}" y2="{div}" stroke="{c["border"]}"/>'
         x = 22
         for tag in tags:
-            body += ic.icon(tag, x, div + 15, 17)
-            body += f'<text x="{x + 24}" y="{div + 29}" fill="{c["secondary"]}" {FONT} font-size="12.5" class="lb">{escape(tag)}</text>'
-            x += 24 + len(tag) * 6.5 + 14
+            body += ic.icon(tag, x, div + 15, 16)
+            body += f'<text x="{x + 22}" y="{div + 28}" fill="{c["secondary"]}" {FONT} font-size="12" class="lb">{escape(tag)}</text>'
+            x += 22 + text_width(tag, 12) + 9
         label = f'{name}: {" ".join(q)} {" ".join(d)} ({", ".join(tags)})'
         cards.append((name, frame(w, h, c, body, label, ic)))
     return cards

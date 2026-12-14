@@ -38,7 +38,7 @@ def icon_lava_defs():
         f'<radialGradient id="ic{c[1:]}"><stop offset="0" stop-color="{c}" stop-opacity="1"/>'
         f'<stop offset=".6" stop-color="{c}" stop-opacity=".55"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
         for c in cols)
-    d += ('<style>.i1{animation:ia 7s ease-in-out infinite alternate}.i2{animation:ib 9s ease-in-out infinite alternate}'
+    d += ('<style>.i1{animation:ia 4.4s ease-in-out infinite alternate}.i2{animation:ib 5.6s ease-in-out infinite alternate}'
           '@keyframes ia{0%{cx:10%;cy:15%}50%{cx:60%;cy:85%}100%{cx:90%;cy:25%}}'
           '@keyframes ib{0%{cx:85%;cy:80%}50%{cx:30%;cy:10%}100%{cx:10%;cy:70%}}'
           '@media (prefers-reduced-motion:reduce){.i1,.i2{animation:none}}</style>')
@@ -75,7 +75,7 @@ for theme,c in T.items():
     defs=f'''<style>
 .b{{stroke:{c["rest"]};stroke-width:4;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:w 2.8s ease-in-out infinite}}
 @keyframes w{{0%,100%{{transform:scaleY(.45);opacity:.5;stroke:{c["rest"]}}}45%{{transform:scaleY(1);opacity:.95;stroke:{c["peak"]}}}70%{{transform:scaleY(.65);opacity:.65;stroke:{c["mid"]}}}}}
-.l1{{animation:la 11s ease-in-out infinite alternate}}.l2{{animation:lb 13s ease-in-out infinite alternate}}.l3{{animation:lc 17s ease-in-out infinite alternate}}
+.l1{{animation:la 6.9s ease-in-out infinite alternate}}.l2{{animation:lb 8.1s ease-in-out infinite alternate}}.l3{{animation:lc 10.6s ease-in-out infinite alternate}}
 @keyframes la{{0%{{cx:40px;cy:55px}}50%{{cx:210px;cy:90px}}100%{{cx:420px;cy:45px}}}}
 @keyframes lb{{0%{{cx:500px;cy:75px}}50%{{cx:300px;cy:40px}}100%{{cx:170px;cy:90px}}}}
 @keyframes lc{{0%{{cx:200px;cy:40px}}50%{{cx:420px;cy:70px}}100%{{cx:260px;cy:92px}}}}
