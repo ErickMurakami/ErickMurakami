@@ -41,10 +41,13 @@ Next step: a Software Engineer role focused on backend, and I'm open to internat
 
 ---
 
-## Open source
+## Open source contributions
 
-- **[quarkusio/quarkus](https://github.com/quarkusio/quarkus/pull/59326)**: documentation pull request clarifying the execution order of `QuarkusTest` callbacks and adding the missing `QuarkusTestAfterAllCallback` (fixes [#52572](https://github.com/quarkusio/quarkus/issues/52572)). Open, under review.
-- **[quarkusclub/book-club](https://github.com/quarkusclub/book-club/pulls?q=is%3Apr+author%3AErickMurakami)**: tested code examples and slides for *Effective Java* items 11 and 12 (`hashCode` and `toString`), merged into the Quarkus Club study group.
+**10 merged pull requests across 5 external projects** (2 of the projects are private repositories).
+
+- **[quarkusio/quarkus#59326](https://github.com/quarkusio/quarkus/pull/59326)**: documentation fix clarifying the execution order of `QuarkusTest` callbacks and adding the missing `QuarkusTestAfterAllCallback` (fixes [#52572](https://github.com/quarkusio/quarkus/issues/52572)). Merged 2026-12-16.
+- **[quarkusclub/book-club](https://github.com/quarkusclub/book-club/pulls?q=is%3Apr+author%3AErickMurakami+is%3Amerged)**: tested code examples and slides for *Effective Java* items 11 to 13 for the Quarkus Club study group (2 merged PRs).
+- **[juniorrondini/Claude-pet#1](https://github.com/juniorrondini/Claude-pet/pull/1)**: Linux compatibility, new customization features and animations. Merged 2026-11-30.
 
 ---
 
