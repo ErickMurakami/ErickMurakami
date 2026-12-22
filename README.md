@@ -2,13 +2,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-animated-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/header-animated-light.svg" />
-    <img src="assets/header-animated-light.svg" width="100%" alt="Erick Murakami — Mid-Level Backend Engineer | Java, Spring Boot, Quarkus | Distributed Systems, AI Systems" />
+    <img src="assets/header-animated-light.svg" width="100%" alt="Erick Murakami, Mid-Level Backend Engineer. Java, Spring Boot, Quarkus, multi-tenant systems, payments, LangChain4j." />
   </picture>
 </h1>
 
 <h2 align="left">I build the part of the system users never see, and that has to keep working when they all show up at once.</h2>
 
-My ecosystem is the JVM, with **Spring Boot** and **Quarkus** as my main frameworks. At work that means Java and Spring Boot in enterprise applications: REST APIs, third-party integrations, relational databases and multi-tenant architectures. With **Quarkus** I build the projects below, going deep on tenant isolation, concurrency and observability, and I contribute to the Quarkus codebase and its community.
+My ecosystem is the JVM, with **Spring Boot** and **Quarkus** as my main frameworks. At work that means Java and Spring Boot in enterprise applications: REST APIs, third-party integrations, relational databases and multi-tenant architectures. As a freelancer, I am the technical owner and primary maintainer of a card and Pix payment application built in **Kotlin Multiplatform**.
+
+With **Quarkus** I build the projects below, going deep on tenant isolation, concurrency and observability, and I contribute to the Quarkus codebase and its community.
 
 Next step: a Software Engineer role focused on backend, and I'm open to international opportunities.
 
@@ -26,7 +28,7 @@ Next step: a Software Engineer role focused on backend, and I'm open to internat
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg" />
-    <img src="assets/stack-light.svg" width="100%" alt="Languages: Java 17 / 21 / 25, Python. Frameworks: Spring, Quarkus, LangChain4j, FastAPI. Data: PostgreSQL, MySQL, SQL Server, MongoDB, Redis. Tooling: Docker, Podman, Testcontainers, Git." />
+    <img src="assets/stack-light.svg" width="100%" alt="Languages: Java 17 / 21 / 25, Kotlin. Frameworks: Spring Boot, Quarkus, LangChain4j, Spring AI. Data: PostgreSQL, Redis, Hibernate. Tooling: Docker, Podman, Testcontainers, Git." />
   </picture>
 </p>
 
@@ -43,17 +45,19 @@ Next step: a Software Engineer role focused on backend, and I'm open to internat
 
 ## Open source contributions
 
-**10 merged pull requests across 5 external projects** (2 of the projects are private repositories).
+**4 merged pull requests in 3 public projects**, plus 6 in 2 private repositories owned by others.
 
-- **[quarkusio/quarkus#59326](https://github.com/quarkusio/quarkus/pull/59326)**: documentation fix clarifying the execution order of `QuarkusTest` callbacks and adding the missing `QuarkusTestAfterAllCallback` (fixes [#52572](https://github.com/quarkusio/quarkus/issues/52572)). Merged 2026-12-16.
+- **[quarkusio/quarkus#59326](https://github.com/quarkusio/quarkus/pull/59326)**: documentation fix clarifying the execution order of `QuarkusTest` callbacks and adding the missing `QuarkusTestAfterAllCallback` (fixes [#52572](https://github.com/quarkusio/quarkus/issues/52572)). Merged on 16 December 2026.
 - **[quarkusclub/book-club](https://github.com/quarkusclub/book-club/pulls?q=is%3Apr+author%3AErickMurakami+is%3Amerged)**: tested code examples and slides for *Effective Java* items 11 to 13 for the Quarkus Club study group (2 merged PRs).
-- **[juniorrondini/Claude-pet#1](https://github.com/juniorrondini/Claude-pet/pull/1)**: Linux compatibility, new customization features and animations. Merged 2026-11-30.
+- **[juniorrondini/Claude-pet#1](https://github.com/juniorrondini/Claude-pet/pull/1)**: Linux compatibility, new customisation features and animations. Merged on 30 November 2026.
+
+In review, not merged yet: [quarkusio/quarkus#59526](https://github.com/quarkusio/quarkus/pull/59526), a `LogRecordAssertions` helper for asserting log pattern and parameters in tests.
 
 ---
 
 ## Education
 
-**Higher Education Diploma in Business Informatics**, Fatec Rio Preto
+**Technology Degree in Business Informatics**, FATEC Rio Preto  
 **Technical Degree in Information Technology**, Etec Philadelpho Gouvêa Netto
 
 ---
@@ -76,7 +80,7 @@ If you're building backend systems and want an engineer who cares about the deta
 | --- | --- |
 | **Open to** | Backend and Software Engineer roles, including international opportunities. |
 | **Based in** | São José do Rio Preto, Brazil <img src="assets/flag-brazil.svg" height="13" alt="" /> |
-| **Languages** | English (C2) <img src="assets/flag-united-kingdom.svg" height="13" alt="" /> |
+| **Languages** | English (fluent, C2 assessed by EF) <img src="assets/flag-united-kingdom.svg" height="13" alt="" />, Portuguese (native), German (studying) |
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-left.svg" /><img src="assets/line-left-light.svg" width="16%" height="44" alt="" /></picture>
