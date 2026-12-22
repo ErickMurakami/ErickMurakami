@@ -23,12 +23,12 @@ FONT = 'font-family=\'"Segoe UI", Ubuntu, sans-serif\''
 
 # name -> (glyph key, brand colour, second colour)
 TECH = {
-    'Java 17 / 21 / 25': ('java', '#e76f00', '#5382a1'), 'Python': ('python', '#3776ab', '#ffd43b'),
+    'Java 17 / 21 / 25': ('java', '#e76f00', '#5382a1'), 'Kotlin': ('kotlin', '#7f52ff', '#e44857'),
     'Spring': ('spring', '#6db33f', '#a8d38a'), 'Spring Boot': ('spring', '#6db33f', '#a8d38a'),
+    'Spring AI': ('spring', '#6db33f', '#a8d38a'),
     'Quarkus': ('quarkus', '#4695eb', '#ff004a'), 'LangChain4j': ('langchain4j', '#8bc34a', '#f39a2b'),
-    'FastAPI': ('fastapi', '#009688', '#5fd0c4'), 'PostgreSQL': ('postgres', '#336791', '#7aa6cf'),
-    'MySQL': ('mysql', '#00758f', '#f29111'), 'SQL Server': ('sqlserver', '#cc2927', '#8b929c'),
-    'MongoDB': ('mongodb', '#47a248', '#a3d9a5'), 'Redis': ('redis', '#ff4438', '#ffb3ad'),
+    'PostgreSQL': ('postgres', '#336791', '#7aa6cf'),
+    'Redis': ('redis', '#ff4438', '#ffb3ad'),
     'Docker': ('docker', '#2496ed', '#7cc0f5'), 'Podman': ('podman', '#892ca0', '#c48ad4'),
     'Testcontainers': ('testcontainers', '#17a398', '#8fe0d6'), 'Git': ('git', '#f05032', '#ffb199'),
     'Hibernate': ('hibernate', '#8aa0ad', '#59666c'), 'Flyway': ('flyway', '#cc0200', '#ff8a85'),
@@ -37,9 +37,9 @@ TECH = {
 }
 
 STACK = [
-    ('LANGUAGES', ['Java 17 / 21 / 25', 'Python']),
-    ('FRAMEWORKS', ['Spring', 'Quarkus', 'LangChain4j', 'FastAPI']),
-    ('DATA', ['PostgreSQL', 'MySQL', 'SQL Server', 'MongoDB', 'Redis']),
+    ('LANGUAGES', ['Java 17 / 21 / 25', 'Kotlin']),
+    ('FRAMEWORKS', ['Spring Boot', 'Quarkus', 'LangChain4j', 'Spring AI']),
+    ('DATA', ['PostgreSQL', 'Redis', 'Hibernate']),
     ('TOOLING', ['Docker', 'Podman', 'Testcontainers', 'Git']),
 ]
 
