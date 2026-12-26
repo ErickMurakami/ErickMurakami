@@ -51,7 +51,10 @@ Next step: a Software Engineer role focused on backend, and I'm open to internat
 - **[quarkusclub/book-club](https://github.com/quarkusclub/book-club/pulls?q=is%3Apr+author%3AErickMurakami+is%3Amerged)**: tested code examples and slides for *Effective Java* items 11 to 13 for the Quarkus Club study group (2 merged PRs).
 - **[juniorrondini/Claude-pet#1](https://github.com/juniorrondini/Claude-pet/pull/1)**: Linux compatibility, new customisation features and animations. Merged on 30 November 2026.
 
-In review, not merged yet: [quarkusio/quarkus#59526](https://github.com/quarkusio/quarkus/pull/59526), a `LogRecordAssertions` helper for asserting log pattern and parameters in tests.
+In review, not merged yet:
+
+- **[quarkiverse/quarkus-mcp-server#1230](https://github.com/quarkiverse/quarkus-mcp-server/pull/1230)**: fix for a CLI adapter build failure when a picocli option or parameter has no description (fixes [#1223](https://github.com/quarkiverse/quarkus-mcp-server/issues/1223)).
+- **[quarkusio/quarkus#59526](https://github.com/quarkusio/quarkus/pull/59526)**: a `LogRecordAssertions` helper for asserting log pattern and parameters in tests.
 
 ---
 
