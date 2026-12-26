@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-animated-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/header-animated-light.svg" />
-    <img src="assets/header-animated-light.svg" width="100%" alt="Erick Murakami, Mid-Level Backend Engineer. Java, Spring Boot, Quarkus, multi-tenant systems, payments, LangChain4j." />
+    <img src="assets/header-animated-light.svg" width="100%" alt="Erick Murakami, Backend Engineer. Java, Spring Boot, Quarkus, multi-tenant systems, payments, LangChain4j." />
   </picture>
 </h1>
 
