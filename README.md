@@ -55,6 +55,9 @@ In review, not merged yet:
 
 - **[quarkiverse/quarkus-mcp-server#1230](https://github.com/quarkiverse/quarkus-mcp-server/pull/1230)**: fix for a CLI adapter build failure when a picocli option or parameter has no description (fixes [#1223](https://github.com/quarkiverse/quarkus-mcp-server/issues/1223)).
 - **[quarkusio/quarkus#59526](https://github.com/quarkusio/quarkus/pull/59526)**: a `LogRecordAssertions` helper for asserting log pattern and parameters in tests.
+-  **[quarkusio/quarkus#59635](https://github.com/quarkusio/quarkus/pull/59635)**: documentation naming seven extensions in the OIDC client and RESTEasy Classic guides (related to #56881).
+
+
 
 ---
 
